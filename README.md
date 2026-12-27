@@ -141,7 +141,7 @@ You can repeat everything with the scripts in [bench/](bench/README.md).
 - After something unusual has happened once, the same thing stays quiet until it is again rarer than 1 in 100 results.
 - Images and audio are not checked. Neither are results that already say they are errors.
 - Some clients show the model only the structured part of a result, which would hide the warning. So `wrap` does not announce output schemas, and sends a *flagged* result as text only. If a program of yours needs the structured part, use `--keep-structured`.
-- The first version, 0.1. Tested on Linux with Python 3.10 to 3.14.
+- The first version, 0.1. Tested on Linux with Python 3.10 to 3.14, and on macOS and Windows with Python 3.13.
 
 ## How it compares
 
