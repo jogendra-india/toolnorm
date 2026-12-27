@@ -200,13 +200,16 @@ def test_decorator(guard):
 def test_two_processes_can_share_a_database(tmp_path):
     guards = [ToolNorm(tmp_path / "t.db") for _ in range(4)]
 
-    def work(guard, base):
-        for i in range(25):
-            guard.check("t", {"i": base + i}, {"id": base + i})
+    def work(guard, first):
+        # The ids of all threads lie in one range, so that no order of the calls looks unusual.
+        for i in range(first, 200, 4):
+            guard.check("t", {"i": i}, {"id": i})
 
-    threads = [threading.Thread(target=work, args=(g, n * 1000)) for n, g in enumerate(guards)]
+    threads = [threading.Thread(target=work, args=(g, 100 + n)) for n, g in enumerate(guards)]
     for t in threads:
         t.start()
     for t in threads:
         t.join()
+    row = guards[0].store.db.execute("SELECT calls, warned FROM tools").fetchone()
+    assert tuple(row) == (100, 0)
     assert guards[0].store.load("local", "t")["n"] == 100
